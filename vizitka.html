@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ксения Черняева — AI-специалист</title>
+<style>
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --gold:       #c9a96e;
+  --gold-light: #dfc07e;
+  --bg:         #14110d;
+  --bg-card:    #1a1610;
+  --text:       #f0e8d8;
+  --text-soft:  #b5a48e;
+  --text-muted: #786b58;
+  --border:     rgba(201,169,110,0.16);
+}
+
+html { height: 100%; }
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, 'Helvetica Neue', Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ── Noise texture ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Ambient orbs ── */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+.orb-1 {
+  width: 640px; height: 480px;
+  top: -120px; left: -180px;
+  background: radial-gradient(ellipse, rgba(201,169,110,0.08) 0%, transparent 65%);
+  animation: orb1 11s ease-in-out infinite alternate;
+}
+.orb-2 {
+  width: 560px; height: 460px;
+  bottom: -120px; right: -140px;
+  background: radial-gradient(ellipse, rgba(201,169,110,0.06) 0%, transparent 65%);
+  animation: orb2 14s ease-in-out infinite alternate;
+}
+@keyframes orb1 { to { transform: translate(40px, 25px) scale(1.08); } }
+@keyframes orb2 { to { transform: translate(-35px, -20px) scale(1.06); } }
+
+/* ── Card ── */
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 468px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.03) inset,
+    0 1px 0 rgba(255,255,255,0.04) inset,
+    0 40px 100px rgba(0,0,0,0.6),
+    0 4px 16px rgba(0,0,0,0.4);
+
+  opacity: 0;
+  transform: translateY(28px);
+  animation: cardIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+@keyframes cardIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Hero photo ── */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 5%;
+  display: block;
+  filter: brightness(0.92) saturate(0.9);
+  transform: scale(1.02);
+}
+
+/* Gradient fade at bottom — photo melts into card */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(26,22,16,0)    0%,
+      rgba(26,22,16,0)    35%,
+      rgba(26,22,16,0.25) 55%,
+      rgba(26,22,16,0.72) 75%,
+      rgba(26,22,16,0.97) 92%,
+      #1a1610             100%
+    );
+  pointer-events: none;
+}
+
+/* Subtle gold shimmer on the sides */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to right,
+      rgba(26,22,16,0.35) 0%,
+      transparent         20%,
+      transparent         80%,
+      rgba(26,22,16,0.35) 100%
+    );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Card body (below hero) ── */
+.body {
+  padding: 0 44px 50px;
+}
+
+/* ── Name ── */
+.name {
+  text-align: center;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  font-size: clamp(24px, 7vw, 34px);
+  font-weight: 300;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  line-height: 1.2;
+  margin-bottom: 4px;
+  margin-top: -6px;
+}
+
+.name-first { color: var(--gold); }
+.name-last  { color: var(--text); font-weight: 200; }
+
+/* ── Divider ── */
+.divider {
+  position: relative;
+  margin: 16px auto;
+  width: 72px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.divider-dot {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px 1px rgba(201,169,110,0.5);
+}
+
+/* ── Spec ── */
+.spec {
+  text-align: center;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  color: var(--text-soft);
+  font-weight: 300;
+  margin-bottom: 20px;
+}
+
+/* ── Description ── */
+.desc {
+  font-size: 13.5px;
+  line-height: 1.78;
+  color: var(--text-soft);
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* ── Section label ── */
+.label {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  padding-left: 2px;
+}
+
+/* ── Pain points ── */
+.pains {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 26px;
+}
+
+.pain {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 10px 14px 10px 13px;
+  border-left: 1.5px solid var(--gold);
+  background: rgba(201,169,110,0.03);
+  border-radius: 0 8px 8px 0;
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.55;
+  transition: background 0.3s ease;
+  cursor: default;
+  opacity: 0;
+  transform: translateX(-14px);
+}
+
+.pain:hover { background: rgba(201,169,110,0.07); }
+
+.pain.in {
+  animation: painSlide 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes painSlide {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.pain-icon {
+  color: var(--gold);
+  flex-shrink: 0;
+  margin-top: 1px;
+  opacity: 0.75;
+}
+
+/* ── Chips ── */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 32px;
+}
+
+.chip {
+  padding: 5px 14px;
+  border-radius: 100px;
+  border: 1px solid rgba(201,169,110,0.28);
+  font-size: 11.5px;
+  color: var(--gold);
+  letter-spacing: 0.3px;
+  background: rgba(201,169,110,0.04);
+  transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
+  cursor: default;
+}
+
+.chip:hover {
+  background: rgba(201,169,110,0.11);
+  border-color: rgba(201,169,110,0.55);
+  box-shadow: 0 0 14px rgba(201,169,110,0.1);
+}
+
+/* ── HR ── */
+.hr {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin-bottom: 30px;
+}
+
+/* ── CTA ── */
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-wrap { position: relative; }
+
+.btn-glow {
+  position: absolute;
+  inset: -2px;
+  border-radius: 100px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  filter: blur(12px);
+  opacity: 0;
+  animation: btnPulse 3.5s ease-in-out infinite;
+  z-index: 0;
+}
+
+@keyframes btnPulse {
+  0%, 100% { opacity: 0; }
+  50%       { opacity: 0.22; }
+}
+
+.tg-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 36px;
+  background: linear-gradient(135deg, #c9a96e 0%, #b68946 100%);
+  color: #100e09;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  overflow: hidden;
+}
+
+.tg-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.18) 0%, transparent 50%);
+  pointer-events: none;
+  border-radius: 100px;
+}
+
+.tg-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 32px rgba(201,169,110,0.35), 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.tg-btn:active { transform: translateY(0); }
+
+.tg-handle {
+  font-size: 11.5px;
+  color: var(--gold);
+  letter-spacing: 0.5px;
+  opacity: 0.55;
+}
+
+.cta-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.65;
+  max-width: 310px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 500px) {
+  .hero { height: 280px; }
+  .body { padding: 0 26px 42px; }
+  .name { letter-spacing: 2.5px; }
+  .tg-btn { padding: 13px 28px; font-size: 13.5px; }
+}
+
+@media (max-width: 360px) {
+  .hero { height: 240px; }
+  .body { padding: 0 18px 36px; }
+  .name { letter-spacing: 2px; }
+  .chips { gap: 6px; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<main class="card" role="main">
+
+  <!-- Hero photo -->
+  <div class="hero">
+    <img class="hero-photo" src="avatar.jpg.jpg" alt="Ксения Черняева">
+  </div>
+
+  <!-- Card body -->
+  <div class="body">
+
+    <!-- Name -->
+    <h1 class="name">
+      <span class="name-first">Ксения</span>&thinsp;<span class="name-last">Черняева</span>
+    </h1>
+
+    <!-- Divider -->
+    <div class="divider" aria-hidden="true"><div class="divider-dot"></div></div>
+
+    <!-- Spec -->
+    <p class="spec">AI-специалист · Автоматизация бизнеса</p>
+
+    <!-- Description -->
+    <p class="desc">
+      Помогаю экспертам и малому бизнесу внедрять нейросети — нахожу, где бизнес теряет деньги, время и клиентов, и превращаю эти точки в AI-решения без сложной разработки.
+    </p>
+
+    <!-- Pain points -->
+    <p class="label">Где ваш бизнес теряет ресурс</p>
+    <ul class="pains" role="list">
+      <li class="pain">
+        <span class="pain-icon" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/>
+          </svg>
+        </span>
+        Клиенты уходят без ответа — бот закрывает входящие 24/7
+      </li>
+      <li class="pain">
+        <span class="pain-icon" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </span>
+        Рутина съедает время эксперта — нейросотрудник берёт её на себя
+      </li>
+      <li class="pain">
+        <span class="pain-icon" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </span>
+        Воронка не конвертит — AI-диагностика покажет почему
+      </li>
+      <li class="pain">
+        <span class="pain-icon" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </span>
+        Клиент купил и пропал — система сопровождения удерживает
+      </li>
+    </ul>
+
+    <!-- Services -->
+    <p class="label">Что могу внедрить</p>
+    <div class="chips" role="list">
+      <span class="chip" role="listitem">AI-бот</span>
+      <span class="chip" role="listitem">Диагностика</span>
+      <span class="chip" role="listitem">Воронка</span>
+      <span class="chip" role="listitem">Нейросотрудник</span>
+    </div>
+
+    <!-- HR -->
+    <div class="hr" aria-hidden="true"></div>
+
+    <!-- CTA -->
+    <div class="cta">
+      <div class="btn-wrap">
+        <div class="btn-glow" aria-hidden="true"></div>
+        <a href="https://t.me/cher_kseniia" class="tg-btn" target="_blank" rel="noopener noreferrer" aria-label="Написать Ксении в Telegram">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+          Написать в Telegram
+        </a>
+      </div>
+      <p class="tg-handle">@cher_kseniia</p>
+      <p class="cta-hint">Покажу, где именно ваш бизнес теряет ресурс и что можно передать AI уже сейчас</p>
+    </div>
+
+  </div>
+</main>
+
+<script>
+(function () {
+  var pains = document.querySelectorAll('.pain');
+
+  function trigger(entries, obs) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        obs.unobserve(e.target);
+      }
+    });
+  }
+
+  var io = new IntersectionObserver(trigger, { threshold: 0.1 });
+
+  pains.forEach(function (el, i) {
+    el.style.animationDelay = (420 + i * 115) + 'ms';
+    io.observe(el);
+  });
+}());
+</script>
+
+</body>
+</html>
